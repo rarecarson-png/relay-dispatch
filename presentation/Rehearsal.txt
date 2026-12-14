@@ -1,0 +1,23 @@
+Can a longer route save two deadlines?
+Open the live site. A shop has eight deliveries and two drivers. The nearest-stop plan looks fast, but two customers would get their orders late. Would you accept seven extra minutes of driving to meet both promises?
+
+Every handoff changes the search
+These are autonomous software agents operating within one backend request. They use a trained logistic classifier and constrained search. No language model or paid key is required. The auditor limits which jobs the couriers can move.
+
+Live demo   /   Follow the first bid
+Select First pass. Open checkDeadlines and logisticPolicy. Show the 0.45 swap estimate and the two bidInsertion records. Violet tests 32 candidates and Amber tests 31. Select R1. Open swapPairs to show all 28 pairs were tested. Click R2.
+
+Two edits recover both deadlines
+Point out the score order. We minimize missed jobs, then total lateness, last completion time and driving. This explains why the system accepts more driving. The trace stops when neither team improves the score.
+
+What happens when a driver is late?
+Click Delay Violet and check the actual late stops. Clear the delay. Choose Edit stops, then Simulate outage. Inspect the warning and the routing event. Reset the sample. Show CSV and JSON exports. If offline, play Relay-demo.mp4.
+
+Revision cut missed deadlines by 54.2%
+The same 200 held-out simulated manifests were scored under all three strategies. The learned policy checked 2,593 fewer candidates than fixed ordering, but lost by three misses. Revision did most of the work. These results do not quantify a midterm improvement.
+
+Where the system stops and asks for review
+The tests cover bad data, network failure, limits, repeated results and malformed provider responses. A fixed cap keeps a run bounded. The audit excludes coordinates but still carries travel information. Explain why the CSV should stay private.
+
+What the evidence supports
+State the missing baseline directly. The midterm lab handout is not a scored submission. Do not claim fivefold improvement. Explain the role of AI assistance and your own contribution accurately. Invite someone to edit a deadline and rerun the agents.

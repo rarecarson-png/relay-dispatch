@@ -1,0 +1,92 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{Relay: Auditable Multi-Agent Revision for Two-Courier Delivery Planning}
+\author{\IEEEauthorblockN{Carson Davis}\IEEEauthorblockA{Kean University, Union, New Jersey, USA}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Relay assigns deliveries to two couriers. An auditor detects missed deadlines, a learned policy selects a search strategy, and agents bid revised routes. Across 200 synthetic manifests, revision reduced missed deadlines from 561 to 257 while adding 213 total driving minutes. Fixed search ordering missed three fewer deadlines than learned ordering. The results support iterative repair and expose a limitation of the learned policy.
+\end{abstract}
+\begin{IEEEkeywords}multi-agent planning, vehicle routing, deadline scheduling, reproducibility\end{IEEEkeywords}
+\section{Introduction}
+Consider a shop with two drivers, eight deliveries and one depot. A longer route could save an urgent order. A dispatcher needs to know who benefits and what the change costs. Relay presents the original plan, agent bids, accepted edits and final driver sheets. A human decides whether to export a plan. No delivery is transmitted automatically.
+
+Does negotiation reduce late deliveries relative to assigning the next driver to the nearest stop? Does learning which search to try first improve on always trying the same search first? A productive loop could coexist with an ineffective learned policy.
+
+\noindent\textbf{App:} \url{https://relay-dispatch-cd.vercel.app/}\\
+\textbf{GitHub repository:} \url{https://github.com/rarecarson-png/relay-dispatch}
+\section{Related Work}
+CHAINS emphasizes inspectable handoffs, artifacts, human review and verification \cite{chains}. Relay adopts these principles within a single server request. The agents use explicit search and a trained classifier without language models. The problem draws on time-constrained vehicle routing \cite{solomon}. Here, late service is permitted and each route ends at its final stop. Vehicle capacity, pickups and depot returns are outside the model.
+\section{System Architecture}
+The browser sends a depot, one to twenty jobs, departure delays and a revision cap to an Express endpoint on Vercel. Jobs specify coordinates, service duration and a deadline measured from a common start. The routing component accepts a matrix in whole minutes, queries OSRM on request \cite{osrm}, or estimates travel from great-circle distance. Estimates multiply distance by 1.3, divide by speed and round up to whole minutes. That multiplier is an assumption. Road mode shares coordinates with the provider and excludes live traffic.
+\begin{table}[ht]
+\caption{Actions and handoffs within one request}
+\centering\small
+\begin{tabular}{p{.21\columnwidth}p{.66\columnwidth}}\hline
+Role & Decision and recipient \\ \hline
+Dispatcher & Assigns the nearest stop to the next free driver and submits routes for audit.\\
+Auditor & Checks uniqueness and deadlines. Identifies late jobs and their predecessors for repair.\\
+Strategist & Computes a swap probability and selects the first search team.\\
+Two couriers & Each tests insertions into its own route, including transfers, and bids its best plan.\\
+Exchange & Searches within-route and cross-route swaps and submits the best candidate.\\
+Dispatcher & Commits an improvement for another audit or stops for human review.\\ \hline
+\end{tabular}
+\end{table}
+
+Let $t_0$ be the driver's delay. Completing job $j$ after $i$ takes $t_j=t_i+M_{ij}+s_j$, where $M$ holds trip durations and $s_j$ is service time. Lateness is $l_j=\max(0,t_j-d_j)$ for deadline $d_j$. The dispatcher minimizes this vector in lexicographic order over traveled legs $R$:
+\begin{equation}
+(\sum_j {\bf 1}[l_j>0],\ \sum_j l_j,\ \max_j t_j,\ \sum_{(i,j)\in R} M_{ij}).
+\end{equation}
+One fewer missed deadline outweighs all other objectives. Businesses prioritizing a severely overdue order may need another rule.
+
+When no stops are late, the auditor opens all jobs to search. If the selected team fails to improve the score, the other team tries. Strict improvement prevents repeat plans. Search ends when neither team improves the score or the revision cap is reached. The default cap is eight, with twelve allowed. Each round evaluates up to order $n^2$ candidates with linear simulation cost. Restricted moves can stop at local optima.
+
+\section{Training and Reproduction}
+An offline trainer generated 600 manifests with seed 173. At each visited state it compared both search strategies and followed the better plan. Excluding ties left 1,980 labeled decisions, including 901 swap wins. Logistic regression trained for 80 passes. The inputs were an intercept, job count, missed fraction, average lateness, finish-time gap, job-count imbalance, focus fraction and driving time per job. Scaling appears in \texttt{policy.js}. A probability above 0.5 selects swaps first. Otherwise the two couriers bid first. The model directs search while the score governs acceptance.
+
+Restore the bundle using \texttt{git clone Relay.bundle relay}. Inside the project run \texttt{npm ci}, \texttt{node train.js}, \texttt{npm test} and \texttt{npm start}. The exported record includes the time matrix, deadlines, service times, agent events and plans. A SHA-256 digest excludes runtime and the digest itself. The supplied \texttt{verify.js} checks integrity against that digest but cannot authenticate the author. JSON omits coordinates, though times can remain identifying. Driver CSV exports include coordinates and should stay private.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\columnwidth]{final.png}
+\caption{Eight-stop demonstration following two edits. Lines show delivery order rather than street geometry.}
+\end{figure}
+\section{Observed Revision Cycle}
+The initial plan visited stop 6 before 5 and 8 before 1. Stop 5 missed its deadline by three minutes and stop 1 by two. At a swap probability of 0.450, Violet evaluated 32 insertions and Amber evaluated 31. Violet moved 5 ahead of 6. The score changed from $(2,5,57,73)$ to $(1,2,57,78)$. The next audit raised the swap probability to 0.596. Exchange evaluated 28 pairs and swapped 8 and 1. Both drivers now met all deadlines with score $(0,0,59,80)$. No further bid improved it. The two recovered deadlines cost seven extra driving minutes and delayed final completion by two minutes.
+\begin{figure}[ht]
+\centering\includegraphics[width=\columnwidth]{trace.png}
+\caption{First-round evidence. Expandable events expose sender, recipient, tool, inputs and outputs. Each accepted change is audited again.}
+\end{figure}
+\section{Evaluation}
+\subsection{Paired synthetic experiment}
+Seed 9927 produced 200 new manifests with five to sixteen jobs each from the same generator family as training. All strategies used identical stops, delays and estimated times. The greedy baseline stopped immediately. The fixed policy always tried insertion first, then swaps on failure. The learned policy selected the first search at each audit. Table II totals all runs. Finish sums the last completion time per run. Candidate counts measure search work rather than wall time.
+\begin{table}[ht]
+\caption{Held-out synthetic results across 2,092 stops}
+\centering\small
+\begin{tabular}{lrrr}\hline
+Measure & Greedy & Fixed & Learned \\ \hline
+Late deliveries & 561 & 254 & 257 \\
+Late minutes & 16,473 & 9,649 & 9,545 \\
+Finish minutes & 18,020 & 17,883 & 17,823 \\
+Driving minutes & 22,414 & 22,631 & 22,627 \\
+Candidates & 0 & 137,113 & 134,520 \\ \hline
+\end{tabular}
+\end{table}
+
+The learned loop prevented 304 misses relative to the initial count, a 54.2\% reduction. On-time share rose from 73.2\% to 87.7\%. Driving rose by 0.95\%. Compared with fixed ordering, learning saved 2,593 candidate evaluations and 104 late minutes but missed three additional deadlines. Fixed ordering therefore performed better on the aggregate primary metric. Thirty-one learned runs reached the cap. No field generalization is claimed.
+\subsection{Testing and recovery}
+All 21 automated checks passed, including repeatability, matrix replay, invalid input, malformed provider responses, a rejected provider request, revision limits and HTTP payload handling. Additional assertions checked uniqueness, strict improvement and bounds across the 200 runs. Deployed endpoint probes returned 200 for normal, first-pass and simulated outage requests and 400 for invalid input. Fixtures demonstrate error handling without establishing live provider availability.
+
+Browser testing exposed a hidden results panel and a conflicting selector name. Both were corrected. The production site showed six, seven and eight on-time completions in sequence. Delaying Violet by twenty minutes left two stops late. Clearing the delay restored eight on time. Simulating an outage displayed a fallback warning.
+\subsection{Midterm comparison}
+The available midterm lab handout describes a user-specified count, external retrieval and a grid of results. Relay adds negotiation, tool recovery, iterative checks, comparative evaluation and replayable exports. The handout cannot establish what was submitted. No comparable midterm score was available. A fivefold gain remains unverified. It requires the submitted baseline and a matched task or instructor-approved scoring rubric. The routing experiment cannot supply that denominator.
+\section{Conclusion}
+Repeated search with deadline checks substantially reduced misses in simulation. Fixed ordering remains competitive. Future work should test actual travel matrices with permission, add load constraints and compare policies under a fixed time budget. Dispatchers should review each plan before use.
+\section*{Contributions and AI Disclosure}
+Carson Davis supplied the course brief and requested a useful application with verifiable agent actions. OpenAI ChatGPT/Codex selected the design, generated code and synthetic fixtures, ran tests, deployed the system and prepared the analysis, presentation and backup recording. Student review and presentation remain necessary. No instructor keys were used.
+\begin{thebibliography}{9}
+\bibitem{chains} W. Villalobos, Y. Kumar, J. J. Li, D. Kruger, and J. Marchena, Collaborative Human-AI ageNt Swarm for Conducting Scientific Research, ICDS, IARIA, pp. 8--15, 2026. \url{https://www.thinkmind.org/articles/icds_2026_1_30_10034.pdf}
+\bibitem{solomon} M. M. Solomon, Algorithms for the Vehicle Routing and Scheduling Problems with Time Window Constraints, Operations Research, vol. 35, no. 2, pp. 254--265, 1987. \url{https://doi.org/10.1287/opre.35.2.254}
+\bibitem{osrm} Project OSRM, Table service, OSRM API documentation. \url{https://project-osrm.org/docs/v5.24.0/api/}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+Earlier plan · 2 late. Review deadlines before dispatch. Violet starts +0m · Amber +0m
+Earlier plan · 1 late. Review deadlines before dispatch. 1 fewer late stops, +5 min driving vs. first pass. Violet starts +0m · Amber +0m
+Final plan · All 8 stops on time. 2 fewer late stops, +7 min driving vs. first pass. Violet starts +0m · Amber +0m
+Final plan · 2 late. Review deadlines before dispatch. 1 fewer late stops, +17 min driving vs. first pass. Violet starts +20m · Amber +0m
+Final plan · All 8 stops on time. 2 fewer late stops, +7 min driving vs. first pass. Violet starts +0m · Amber +0m
+Final plan · All 8 stops on time. 2 fewer late stops, +7 min driving vs. first pass. Violet starts +0m · Amber +0m
+driver-sheets-R2.csv
+relay-audit.json
+mobile 390

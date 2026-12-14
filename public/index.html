@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relay · Dispatch planner</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <strong class="logo"
+          ><svg width="34" height="34" viewBox="0 0 34 34">
+            <rect width="34" height="34" rx="10" fill="#6146ef" />
+            <path
+              d="M6 22L14 11H26L18 22H10M16 22L21 27"
+              stroke="white"
+              stroke-width="3.5"
+              fill="none"
+            /></svg
+          >Relay</strong
+        ><span class="sep">/</span> Dispatch planner
+      </div>
+      <button onclick="info.showModal()">How it works</button>
+    </header>
+    <main>
+      <div class="bar">
+        <div>
+          <small id="scenario">UNION, NJ · SAMPLE MANIFEST</small>
+          <h1>Delivery runs</h1>
+        </div>
+        <div class="row actions">
+          <button onclick="edit()">Edit stops</button
+          ><button id="delayBtn" onclick="disrupt()">Delay Violet +20m</button
+          ><button id="go" class="primary" onclick="run()">Replan</button>
+        </div>
+      </div>
+      <div id="status" role="status">Requesting a plan…</div>
+      <section id="result" hidden>
+        <div id="metrics"></div>
+        <div class="grid">
+          <article>
+            <div class="bar pad">
+              <h2>Route view</h2>
+              <div id="steps" class="row"></div>
+            </div>
+            <div id="map"></div>
+            <div class="bar pad legend">
+              <span>◆ Depot　<b>● Violet</b>　<em>● Amber</em></span
+              ><span id="source"></span>
+            </div>
+          </article>
+          <article>
+            <div class="bar pad">
+              <h2>Driver sheets</h2>
+              <button onclick="csv()">Export CSV</button>
+            </div>
+            <div id="drivers"></div>
+          </article>
+        </div>
+        <article class="trace">
+          <div class="bar pad">
+            <div>
+              <h2>Agent decisions</h2>
+              <div id="meta"></div>
+            </div>
+            <button
+              onclick="
+                download('relay-audit.json', JSON.stringify(data, null, 2))
+              "
+            >
+              Save audit
+            </button>
+          </div>
+          <div id="explain"></div>
+          <div id="events"></div>
+        </article>
+        <article class="pad">
+          <h2>Does revision help?</h2>
+          <p>
+            Across 200 seeded simulations with 2,092 deliveries, the first pass
+            missed 561 deadlines. Replanning missed 257, a 54.2% reduction.
+            Total driving rose by 213 minutes. These are simulation results.
+            Your route can differ.
+          </p>
+          <p>
+            A fixed insertion-first strategy missed 254 deadlines but tested
+            2,593 more candidates. The trained selector reduced search effort
+            slightly and did not beat it on late stops.
+          </p>
+          <a href="/benchmark.json" download>Download all 200 results</a>
+        </article>
+      </section>
+      <footer>
+        Relay　 /　 Carson Davis　 ·　 Kean University
+        <span>Planning estimates only · Verify before dispatch</span>
+      </footer>
+    </main>
+    <dialog id="editor">
+      <div class="bar">
+        <h2>Dispatch settings</h2>
+        <button onclick="editor.close()">Close</button>
+      </div>
+      <p>
+        Use anonymous stop coordinates. All times are minutes from departure,
+        including service. Each row gets a stop number.
+      </p>
+      <label
+        >Stops · latitude, longitude, deadline, service minutes<textarea
+          id="jobs"
+          rows="8"
+        ></textarea>
+      </label>
+      <div class="row">
+        <button onclick="file.click()">Import CSV</button
+        ><input type="file" hidden id="file" accept=".csv,.txt" /><button
+          onclick="loadForm(sample)"
+        >
+          Reset sample
+        </button>
+      </div>
+      <div class="fields">
+        <label>Depot · lat, lon<input id="hub" /></label
+        ><label>Speed · km/h<input type="number" id="speed" /></label
+        ><label>Violet delay · min<input type="number" id="violet" /></label
+        ><label>Amber delay · min<input type="number" id="amber" /></label
+        ><label>Revision cap · 0 to 12<input type="number" id="limit" /></label
+        ><label
+          >Travel data<select id="mode" onchange="travelOptions()">
+            <option value="estimate">Distance estimate</option>
+            <option value="matrix">My travel matrix</option>
+            <option value="road">OSRM road times</option>
+            <option value="outage">Simulate outage</option>
+          </select></label
+        >
+      </div>
+      <label id="custom" hidden
+        >Minutes CSV · depot first, then each stop in order<textarea
+          rows="5"
+          id="matrix"
+        ></textarea>
+      </label>
+      <p id="note"></p>
+      <div class="error" id="problem"></div>
+      <button class="primary" onclick="apply()">Run agents</button>
+    </dialog>
+    <dialog id="info">
+      <div class="bar">
+        <h2>How Relay plans a run</h2>
+        <button onclick="info.close()">Close</button>
+      </div>
+      <p>
+        Two couriers leave the same depot. Enter 1–20 stops or import four
+        numeric columns without a header. Use a travel matrix for known trip
+        times. Routes end at the last delivery. There is no vehicle capacity or
+        return leg.
+      </p>
+      <p>
+        The dispatcher sends the next free driver to the nearest stop. An
+        auditor finds missed deadlines and jobs blocking them. A trained
+        logistic model chooses between courier bids and a swap search. If one
+        strategy stalls, the other tries. Open any event to see actual inputs
+        and outputs.
+      </p>
+      <p>
+        Fewer missed deadlines wins. Ties favor fewer late minutes, earlier
+        final delivery, then less driving. Only strict improvements are
+        accepted. Search ends at the revision cap or when neither strategy
+        improves the plan. This can miss the global optimum.
+      </p>
+      <p>
+        Click First pass to compare. Set the cap to zero to disable revisions.
+        Delay Violet to simulate a pre-departure disruption. Export the selected
+        route only after checking it.
+      </p>
+      <p>
+        Coordinates go to the backend. Road mode also sends them to the public
+        OSRM service. Audit files omit coordinates but include travel times. Use
+        synthetic or non-sensitive data. Routes are plotted as straight lines.
+      </p>
+      <p>
+        Road data ©
+        <a href="https://www.openstreetmap.org/copyright"
+          >OpenStreetMap contributors</a
+        >
+        via <a href="https://project-osrm.org/">OSRM</a>.
+      </p>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>

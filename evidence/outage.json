@@ -1,0 +1,999 @@
+{
+  "version": 1,
+  "source": "Fallback estimate",
+  "matrix": [
+    [
+      0,
+      11,
+      12,
+      6,
+      10,
+      12,
+      10,
+      14,
+      18
+    ],
+    [
+      11,
+      0,
+      9,
+      16,
+      16,
+      19,
+      19,
+      12,
+      10
+    ],
+    [
+      12,
+      9,
+      0,
+      17,
+      20,
+      14,
+      15,
+      20,
+      17
+    ],
+    [
+      6,
+      16,
+      17,
+      0,
+      10,
+      12,
+      8,
+      17,
+      23
+    ],
+    [
+      10,
+      16,
+      20,
+      10,
+      0,
+      21,
+      17,
+      10,
+      19
+    ],
+    [
+      12,
+      19,
+      14,
+      12,
+      21,
+      0,
+      5,
+      26,
+      28
+    ],
+    [
+      10,
+      19,
+      15,
+      8,
+      17,
+      5,
+      0,
+      23,
+      27
+    ],
+    [
+      14,
+      12,
+      20,
+      17,
+      10,
+      26,
+      23,
+      0,
+      10
+    ],
+    [
+      18,
+      10,
+      17,
+      23,
+      19,
+      28,
+      27,
+      10,
+      0
+    ]
+  ],
+  "jobs": [
+    {
+      "due": 55,
+      "service": 4
+    },
+    {
+      "due": 65,
+      "service": 5
+    },
+    {
+      "due": 60,
+      "service": 5
+    },
+    {
+      "due": 75,
+      "service": 5
+    },
+    {
+      "due": 28,
+      "service": 4
+    },
+    {
+      "due": 55,
+      "service": 3
+    },
+    {
+      "due": 30,
+      "service": 4
+    },
+    {
+      "due": 70,
+      "service": 4
+    }
+  ],
+  "delay": [
+    0,
+    0
+  ],
+  "limit": 8,
+  "history": [
+    {
+      "routes": [
+        [
+          3,
+          6,
+          5,
+          2
+        ],
+        [
+          4,
+          7,
+          8,
+          1
+        ]
+      ],
+      "drivers": [
+        {
+          "stops": [
+            {
+              "id": 3,
+              "leg": 6,
+              "finish": 11,
+              "over": 0
+            },
+            {
+              "id": 6,
+              "leg": 8,
+              "finish": 22,
+              "over": 0
+            },
+            {
+              "id": 5,
+              "leg": 5,
+              "finish": 31,
+              "over": 3
+            },
+            {
+              "id": 2,
+              "leg": 14,
+              "finish": 50,
+              "over": 0
+            }
+          ],
+          "miss": 1,
+          "late": 3,
+          "drive": 33,
+          "end": 50
+        },
+        {
+          "stops": [
+            {
+              "id": 4,
+              "leg": 10,
+              "finish": 15,
+              "over": 0
+            },
+            {
+              "id": 7,
+              "leg": 10,
+              "finish": 29,
+              "over": 0
+            },
+            {
+              "id": 8,
+              "leg": 10,
+              "finish": 43,
+              "over": 0
+            },
+            {
+              "id": 1,
+              "leg": 10,
+              "finish": 57,
+              "over": 2
+            }
+          ],
+          "miss": 1,
+          "late": 2,
+          "drive": 40,
+          "end": 57
+        }
+      ],
+      "score": [
+        2,
+        5,
+        57,
+        73
+      ]
+    },
+    {
+      "routes": [
+        [
+          3,
+          5,
+          6,
+          2
+        ],
+        [
+          4,
+          7,
+          8,
+          1
+        ]
+      ],
+      "drivers": [
+        {
+          "stops": [
+            {
+              "id": 3,
+              "leg": 6,
+              "finish": 11,
+              "over": 0
+            },
+            {
+              "id": 5,
+              "leg": 12,
+              "finish": 27,
+              "over": 0
+            },
+            {
+              "id": 6,
+              "leg": 5,
+              "finish": 35,
+              "over": 0
+            },
+            {
+              "id": 2,
+              "leg": 15,
+              "finish": 55,
+              "over": 0
+            }
+          ],
+          "miss": 0,
+          "late": 0,
+          "drive": 38,
+          "end": 55
+        },
+        {
+          "stops": [
+            {
+              "id": 4,
+              "leg": 10,
+              "finish": 15,
+              "over": 0
+            },
+            {
+              "id": 7,
+              "leg": 10,
+              "finish": 29,
+              "over": 0
+            },
+            {
+              "id": 8,
+              "leg": 10,
+              "finish": 43,
+              "over": 0
+            },
+            {
+              "id": 1,
+              "leg": 10,
+              "finish": 57,
+              "over": 2
+            }
+          ],
+          "miss": 1,
+          "late": 2,
+          "drive": 40,
+          "end": 57
+        }
+      ],
+      "score": [
+        1,
+        2,
+        57,
+        78
+      ]
+    },
+    {
+      "routes": [
+        [
+          3,
+          5,
+          6,
+          2
+        ],
+        [
+          4,
+          7,
+          1,
+          8
+        ]
+      ],
+      "drivers": [
+        {
+          "stops": [
+            {
+              "id": 3,
+              "leg": 6,
+              "finish": 11,
+              "over": 0
+            },
+            {
+              "id": 5,
+              "leg": 12,
+              "finish": 27,
+              "over": 0
+            },
+            {
+              "id": 6,
+              "leg": 5,
+              "finish": 35,
+              "over": 0
+            },
+            {
+              "id": 2,
+              "leg": 15,
+              "finish": 55,
+              "over": 0
+            }
+          ],
+          "miss": 0,
+          "late": 0,
+          "drive": 38,
+          "end": 55
+        },
+        {
+          "stops": [
+            {
+              "id": 4,
+              "leg": 10,
+              "finish": 15,
+              "over": 0
+            },
+            {
+              "id": 7,
+              "leg": 10,
+              "finish": 29,
+              "over": 0
+            },
+            {
+              "id": 1,
+              "leg": 12,
+              "finish": 45,
+              "over": 0
+            },
+            {
+              "id": 8,
+              "leg": 10,
+              "finish": 59,
+              "over": 0
+            }
+          ],
+          "miss": 0,
+          "late": 0,
+          "drive": 42,
+          "end": 59
+        }
+      ],
+      "score": [
+        0,
+        0,
+        59,
+        80
+      ]
+    }
+  ],
+  "events": [
+    {
+      "round": 0,
+      "from": "Routing",
+      "to": "Dispatcher",
+      "tool": "OSRM.table",
+      "input": {
+        "points": 9
+      },
+      "output": {
+        "error": "Road data unavailable",
+        "recovery": "Estimate travel and require review"
+      }
+    },
+    {
+      "round": 0,
+      "from": "Routing",
+      "to": "Dispatcher",
+      "tool": "haversine",
+      "input": {
+        "speed": 28,
+        "detour": 1.3
+      },
+      "output": {
+        "size": 9
+      }
+    },
+    {
+      "round": 0,
+      "from": "Dispatcher",
+      "to": "Auditor",
+      "tool": "nearestAvailable",
+      "input": {
+        "jobs": 8,
+        "delay": [
+          0,
+          0
+        ]
+      },
+      "output": {
+        "routes": [
+          [
+            3,
+            6,
+            5,
+            2
+          ],
+          [
+            4,
+            7,
+            8,
+            1
+          ]
+        ],
+        "score": [
+          2,
+          5,
+          57,
+          73
+        ]
+      }
+    },
+    {
+      "round": 0,
+      "from": "Auditor",
+      "to": "Couriers",
+      "tool": "checkDeadlines",
+      "input": {
+        "routes": [
+          [
+            3,
+            6,
+            5,
+            2
+          ],
+          [
+            4,
+            7,
+            8,
+            1
+          ]
+        ]
+      },
+      "output": {
+        "issues": [
+          {
+            "id": 5,
+            "leg": 5,
+            "finish": 31,
+            "over": 3
+          },
+          {
+            "id": 1,
+            "leg": 10,
+            "finish": 57,
+            "over": 2
+          }
+        ],
+        "focus": [
+          3,
+          6,
+          5,
+          4,
+          7,
+          8,
+          1
+        ],
+        "unique": true
+      }
+    },
+    {
+      "round": 0,
+      "from": "Strategist",
+      "to": "Couriers",
+      "tool": "logisticPolicy",
+      "input": {
+        "features": [
+          1,
+          0.4,
+          0.25,
+          0.010416666666666666,
+          0.058333333333333334,
+          0,
+          0.875,
+          0.45625
+        ]
+      },
+      "output": {
+        "swapProbability": 0.45001141331289407
+      }
+    },
+    {
+      "round": 0,
+      "from": "Violet",
+      "to": "Dispatcher",
+      "tool": "bidInsertion",
+      "input": {
+        "focus": [
+          3,
+          6,
+          5,
+          4,
+          7,
+          8,
+          1
+        ]
+      },
+      "output": {
+        "count": 32,
+        "score": [
+          1,
+          2,
+          57,
+          78
+        ],
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            8,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "round": 0,
+      "from": "Amber",
+      "to": "Dispatcher",
+      "tool": "bidInsertion",
+      "input": {
+        "focus": [
+          3,
+          6,
+          5,
+          4,
+          7,
+          8,
+          1
+        ]
+      },
+      "output": {
+        "count": 31,
+        "score": [
+          1,
+          3,
+          59,
+          75
+        ],
+        "routes": [
+          [
+            3,
+            6,
+            5,
+            2
+          ],
+          [
+            4,
+            7,
+            1,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "round": 0,
+      "from": "Dispatcher",
+      "to": "Auditor",
+      "tool": "commit",
+      "input": {
+        "previous": [
+          2,
+          5,
+          57,
+          73
+        ]
+      },
+      "output": {
+        "score": [
+          1,
+          2,
+          57,
+          78
+        ],
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            8,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "from": "Auditor",
+      "to": "Couriers",
+      "tool": "checkDeadlines",
+      "input": {
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            8,
+            1
+          ]
+        ]
+      },
+      "output": {
+        "issues": [
+          {
+            "id": 1,
+            "leg": 10,
+            "finish": 57,
+            "over": 2
+          }
+        ],
+        "focus": [
+          4,
+          7,
+          8,
+          1
+        ],
+        "unique": true
+      }
+    },
+    {
+      "round": 1,
+      "from": "Strategist",
+      "to": "Exchange",
+      "tool": "logisticPolicy",
+      "input": {
+        "features": [
+          1,
+          0.4,
+          0.125,
+          0.004166666666666667,
+          0.016666666666666666,
+          0,
+          0.5,
+          0.4875
+        ]
+      },
+      "output": {
+        "swapProbability": 0.5957396306032522
+      }
+    },
+    {
+      "round": 1,
+      "from": "Exchange",
+      "to": "Dispatcher",
+      "tool": "swapPairs",
+      "input": {
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            8,
+            1
+          ]
+        ]
+      },
+      "output": {
+        "count": 28,
+        "score": [
+          0,
+          0,
+          59,
+          80
+        ],
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            1,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "from": "Dispatcher",
+      "to": "Auditor",
+      "tool": "commit",
+      "input": {
+        "previous": [
+          1,
+          2,
+          57,
+          78
+        ]
+      },
+      "output": {
+        "score": [
+          0,
+          0,
+          59,
+          80
+        ],
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            1,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "from": "Auditor",
+      "to": "Couriers",
+      "tool": "checkDeadlines",
+      "input": {
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            1,
+            8
+          ]
+        ]
+      },
+      "output": {
+        "issues": [],
+        "focus": [
+          3,
+          5,
+          6,
+          2,
+          4,
+          7,
+          1,
+          8
+        ],
+        "unique": true
+      }
+    },
+    {
+      "round": 2,
+      "from": "Strategist",
+      "to": "Couriers",
+      "tool": "logisticPolicy",
+      "input": {
+        "features": [
+          1,
+          0.4,
+          0,
+          0,
+          0.03333333333333333,
+          0,
+          1,
+          0.5
+        ]
+      },
+      "output": {
+        "swapProbability": 0.4396571096230658
+      }
+    },
+    {
+      "round": 2,
+      "from": "Violet",
+      "to": "Dispatcher",
+      "tool": "bidInsertion",
+      "input": {
+        "focus": [
+          3,
+          5,
+          6,
+          2,
+          4,
+          7,
+          1,
+          8
+        ]
+      },
+      "output": {
+        "count": 36,
+        "score": [
+          0,
+          0,
+          59,
+          80
+        ],
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            1,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "from": "Amber",
+      "to": "Dispatcher",
+      "tool": "bidInsertion",
+      "input": {
+        "focus": [
+          3,
+          5,
+          6,
+          2,
+          4,
+          7,
+          1,
+          8
+        ]
+      },
+      "output": {
+        "count": 36,
+        "score": [
+          0,
+          0,
+          59,
+          80
+        ],
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            1,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "from": "Exchange",
+      "to": "Dispatcher",
+      "tool": "swapPairs",
+      "input": {
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            1,
+            8
+          ]
+        ]
+      },
+      "output": {
+        "count": 28,
+        "score": [
+          0,
+          0,
+          59,
+          80
+        ],
+        "routes": [
+          [
+            3,
+            5,
+            6,
+            2
+          ],
+          [
+            4,
+            7,
+            1,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "from": "Dispatcher",
+      "to": "Human",
+      "tool": "stop",
+      "input": {
+        "limit": 8
+      },
+      "output": {
+        "reason": "No improving bid",
+        "review": true
+      }
+    }
+  ],
+  "reason": "No improving bid",
+  "hash": "98a96c66cc6d22101e0b65693962ee694d90188dfed34a836a7bae60089d6779",
+  "ms": 3
+}
